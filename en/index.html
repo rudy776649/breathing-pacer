@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Breathing Pacer</title>
+<meta name="description" content="Breathe with the circle: start at your current breathing rate and ease down to a slower one. Free, no ads, no data collected.">
+<link rel="alternate" hreflang="zh-CN" href="../">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='40' fill='%232f7d72'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <div>
+      <h1>Breathing Pacer</h1>
+      <p>Breathe with the circle: in as it grows, out as it shrinks. Start at your current rate and slow down gradually.</p>
+    </div>
+    <a class="lang" href="../" hreflang="zh-CN" lang="zh-CN">中文</a>
+  </header>
+
+  <section class="stage" aria-label="Breathing guide">
+    <div class="orb-wrap" id="orbWrap" data-phase="idle">
+      <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="track" cx="50" cy="50" r="48"></circle>
+        <circle class="bar" id="ringBar" cx="50" cy="50" r="48" pathLength="100" stroke-dasharray="0 100"></circle>
+      </svg>
+      <div class="orb" id="orb"></div>
+      <div class="center" aria-live="polite">
+        <div id="phase">Ready</div>
+        <div id="count">Press start</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="v" id="sRate">—</div><div class="k">breaths/min</div></div>
+      <div class="stat"><div class="v" id="sElapsed">0:00</div><div class="k">elapsed</div></div>
+      <div class="stat"><div class="v" id="sLeft">—</div><div class="k">remaining</div></div>
+      <div class="stat"><div class="v" id="sBreaths">0</div><div class="k">breaths</div></div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn primary" id="startBtn" type="button">Start</button>
+      <button class="btn" id="stopBtn" type="button">Stop</button>
+    </div>
+    <p id="summary"></p>
+  </section>
+
+  <section class="panel" aria-label="Settings">
+    <h2>Presets</h2>
+    <div class="chips" id="presets"></div>
+
+    <h2>Rhythm</h2>
+    <div class="fields">
+      <div class="field">
+        <label for="startRate">Starting rate <output id="oStart"></output></label>
+        <input type="range" id="startRate" min="4" max="20" step="0.5">
+      </div>
+      <div class="field">
+        <label for="targetRate">Target rate <output id="oTarget"></output></label>
+        <input type="range" id="targetRate" min="4" max="20" step="0.5">
+      </div>
+      <div class="field">
+        <label for="duration">Session length <output id="oDur"></output></label>
+        <input type="range" id="duration" min="1" max="20" step="1">
+      </div>
+      <div class="field">
+        <label for="ratio">Exhale share <output id="oRatio"></output></label>
+        <input type="range" id="ratio" min="50" max="70" step="5">
+      </div>
+      <div class="field">
+        <label for="pause">Rest after exhale <output id="oPause"></output></label>
+        <input type="range" id="pause" min="0" max="3" step="0.5">
+      </div>
+      <div class="field end">
+        <label class="check" for="sound"><input type="checkbox" id="sound"> Soft chime on each switch</label>
+      </div>
+    </div>
+    <p id="plan"></p>
+  </section>
+
+  <section class="tips">
+    <h2>Tips</h2>
+    <ul>
+      <li><strong>Put your attention on your lower ribs and belly.</strong> Feel them widen and settle. Don't focus on your throat.</li>
+      <li><strong>Breathe lightly, not deeply.</strong> Just follow the pace; you don't need to fill up. Big gulps of air can make you dizzy.</li>
+      <li>Breathe through your nose. Let your shoulders drop on each exhale.</li>
+      <li>If you can't keep up, feel air-hungry, dizzy or tingly, <strong>raise the starting rate</strong> or stop and breathe normally.</li>
+      <li>Not sure where to start? Count your breaths for one minute at rest and use that as the starting rate.</li>
+      <li>A few minutes at a time is enough. The rest of the day, let your breathing run on its own.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>This tool is for relaxation and breathing practice only. It is not medical advice. If you feel short of breath, chest tightness or palpitations at rest, see a doctor first.</p>
+    <p>No data is collected. Your settings stay in your own browser. <a href="https://github.com/rudy776649/breathing-pacer">Source code</a></p>
+  </footer>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>
