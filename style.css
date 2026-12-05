@@ -1,7 +1,7 @@
 /*
   Layout:
   - narrow (phones, portrait): one column — header, orb, settings, tips, footer.
-  - wide (>= 900px) or short landscape screens: two columns — the orb stays pinned on the left,
+  - wide (>= 900px) or short landscape screens: two columns — the orb on the left (scrolls with the page),
     settings and tips scroll on the right, so the page fills the screen side to side.
   Sizes scale with the viewport: the root font size is fluid and the orb is bounded by both width and height.
 */
@@ -231,8 +231,6 @@ footer p { margin: 0; max-width: 80ch; }
     column-gap: clamp(32px, 4vw, 96px);
   }
   .stage {
-    position: sticky;
-    top: max(var(--pad-block), env(safe-area-inset-top, 0px));
     align-self: start;
     min-height: calc(100 * var(--vh) - 2 * var(--pad-block) - 6rem);
     align-content: center;
@@ -258,7 +256,7 @@ footer p { margin: 0; max-width: 80ch; }
     column-gap: clamp(16px, 3vw, 40px);
   }
   header p { display: none; }
-  .stage { position: sticky; top: max(12px, env(safe-area-inset-top, 0px)); align-self: start; gap: 10px; min-height: 0; }
+  .stage { align-self: start; gap: 10px; min-height: 0; }
   .orb-wrap { width: min(44vw, calc(56 * var(--vh)), 340px); min-width: 140px; }
   .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .stat .v { font-size: 1rem; }
