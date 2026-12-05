@@ -65,8 +65,9 @@ a { color: var(--inhale); }
   display: grid;
   gap: var(--gap);
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "header" "stage" "panel" "tips" "footer";
+  grid-template-areas: "header" "stage" "panel" "tips" "notes" "footer";
 }
+.notes { grid-area: notes; }
 header { grid-area: header; }
 .stage { grid-area: stage; }
 .panel { grid-area: panel; }
@@ -182,6 +183,26 @@ input[type="range"] { width: 100%; min-height: 28px; accent-color: var(--inhale)
 .tips ul { margin: 0; padding-left: 1.2em; color: var(--muted); max-width: 65ch; display: grid; gap: 4px; }
 .tips strong { color: var(--fg); font-weight: 500; }
 
+/* ---------- about breathing ---------- */
+.notes { display: grid; gap: 18px; min-width: 0; border-top: 1px solid var(--line); padding-top: var(--gap); }
+.notes-head h2 { font-family: var(--font-display); font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem); margin: 0; letter-spacing: 0.04em; text-wrap: balance; }
+.notes-head p { margin: 4px 0 0; color: var(--muted); max-width: 65ch; }
+.notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.notes article {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(14px, 1.6vw, 22px);
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+.notes h3 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1.4; text-wrap: balance; }
+.notes p, .notes ul { margin: 0; color: var(--muted); font-size: 0.925rem; }
+.notes ul { padding-left: 1.2em; display: grid; gap: 2px; }
+.notes strong { color: var(--fg); font-weight: 500; }
+
 footer { font-size: 0.8rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; display: grid; gap: 4px; min-width: 0; }
 footer p { margin: 0; max-width: 80ch; }
 
@@ -200,11 +221,12 @@ footer p { margin: 0; max-width: 80ch; }
 @media (min-width: 900px) {
   .app {
     grid-template-columns: minmax(0, 1.15fr) minmax(360px, 1fr);
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto 1fr auto auto;
     grid-template-areas:
       "header header"
       "stage  panel"
       "stage  tips"
+      "notes  notes"
       "footer footer";
     column-gap: clamp(32px, 4vw, 96px);
   }
@@ -226,11 +248,12 @@ footer p { margin: 0; max-width: 80ch; }
   :root { --pad-block: 12px; --gap: 16px; }
   .app {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto auto 1fr auto auto;
     grid-template-areas:
       "header header"
       "stage  panel"
       "stage  tips"
+      "notes  notes"
       "footer footer";
     column-gap: clamp(16px, 3vw, 40px);
   }

@@ -39,13 +39,15 @@
     { startRate: 6, targetRate: 6, duration: 10, ratio: 60, pause: 0 },
     { startRate: 5, targetRate: 5, duration: 3, ratio: 65, pause: 0.5 },
   ];
-  const STORE_KEY = "breathing-pacer-settings";
+  const DEFAULT_PRESET = 2; // resonance: 4 s in, 6 s out
+  // v2: sound on and the resonance preset by default; the new key lets earlier visitors pick up that default.
+  const STORE_KEY = "breathing-pacer-settings-v2";
 
   // ---------- settings ----------
   function load() {
     let saved = null;
     try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); } catch (e) { saved = null; }
-    const s = Object.assign({}, PRESETS[0], { sound: false }, saved || {});
+    const s = Object.assign({}, PRESETS[DEFAULT_PRESET], { sound: true }, saved || {});
     for (const k of KEYS) inputs[k].value = s[k];
     inputs.sound.checked = !!s.sound;
   }
